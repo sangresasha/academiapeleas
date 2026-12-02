@@ -44,9 +44,8 @@ h1{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clam
       <label><input type="file" id="sheetfile" accept="image/png,image/webp"> Cargar hoja de sprites manual</label>
     </div>
     <div id="help">
-      <b>Hoja de sprites:</b> Para que carguen solas, poné los archivos <code>irae.png</code>, <code>morgana.png</code> y <code>naamah.png</code> en la misma carpeta que este HTML.<br><br>
-      <b>Jugador 1:</b> A/D mover, W saltar, S bloquear, F golpe, G golpe fuerte, H especial (50% de energía).<br>
-      <b>Jugador 2:</b> flechas, K golpe, L fuerte, ; especial. Gana quien lleve dos rondas.
+      <b>Jugador 1:</b> A/D mover, W saltar, S bloquear, F golpe, G golpe fuerte, H especial.<br>
+      <b>Jugador 2:</b> flechas, K golpe, L fuerte, ; especial.
     </div>
   </div>
 </div>
@@ -54,7 +53,6 @@ h1{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clam
 <script>
 const C=document.getElementById("c"),X=C.getContext("2d"),W=960,H=540,G=450;
 
-// Personajes
 const CH={
   irae:{n:"Irae",t:"La Espada Ámbar, Hija del Dragón",c:"#c9651a",c2:"#ffb347",spd:260,sp:"Llama del Dragón",d:"Lanza fuego"},
   morgana:{n:"Morgana Cellisca",t:"La Bruja de Invierno",c:"#3f7fa8",c2:"#9fdcff",spd:240,sp:"Ventisca",d:"Hielo que ralentiza"},
@@ -77,38 +75,34 @@ let S="menu",p1,p2,rnd=1,timer=60,msg="",msgT=0,introT=0,koT=0,win=null,twoP=fal
 let P=[],FX=[];
 const $=id=>document.getElementById(id);
 
-// --- SISTEMA DE SPRITES ---
-// Definimos la estructura para cada personaje
 const SH = {
   irae: { ok:false, img:new Image(), sc:1, F:[] },
   morgana: { ok:false, img:new Image(), sc:1, F:[] },
-  naamah: { ok:false, img:new Image(), sc:0.45, F:[] } // Ajustá el sc si Naamah se ve muy grande/chica
+  naamah: { ok:false, img:new Image(), sc:0.45, F:[] }
 };
 
-// Configuración de cuadros para Irae (1 fila, 12 cuadros)
 SH.irae.F = [[0,0,142,190,60.5,189.0],[145,0,135,190,59.5,189.0],[283,0,129,190,56.4,189.0],[415,0,137,190,59.4,189.0],
              [555,0,151,184,60.3,183.0],[709,0,149,185,60.1,184.8],[861,0,152,181,58.8,180.6],[1016,0,148,181,64.1,180.0],
              [1167,0,188,186,79.5,185.4],[1358,0,224,185,104.2,184.2],[1585,0,185,162,78.2,161.4],[1773,0,142,189,80.5,188.4]];
 
-// Configuración de cuadros para Naamah (4 columnas x 3 filas)
 SH.naamah.F = [
   [0,0,384,341,192,330], [384,0,384,341,192,330], [768,0,384,341,192,330], [1152,0,384,341,192,330],
   [0,341,384,341,192,330], [384,341,384,341,192,330], [768,341,384,341,192,330], [1152,341,384,341,192,330],
   [0,682,384,341,192,330], [384,682,384,341,192,330], [768,682,384,341,192,330], [1152,682,384,341,192,330]
 ];
 
-// Como Morgana no tiene imagen aún, usamos la de Irae como respaldo visual
-SH.morgana.F = SH.irae.F;
+SH.morgana.F = SH.irae.F; // Morgana usa los cuadros de Irae por ahora
 
-// Intentar cargar las imágenes automáticamente
+// --- CARGA AUTOMÁTICA DE IMÁGENES ---
+// Los "./" aseguran que busque en la misma carpeta que el index.html
 SH.irae.img.onload = () => SH.irae.ok = true;
-SH.irae.img.src = "irae.png";
+SH.irae.img.src = "./irae.png";
 
 SH.morgana.img.onload = () => SH.morgana.ok = true;
-SH.morgana.img.src = "morgana.png";
+SH.morgana.img.src = "./morgana.png";
 
 SH.naamah.img.onload = () => SH.naamah.ok = true;
-SH.naamah.img.src = "naamah.png";
+SH.naamah.img.src = "./naamah.png";
 
 function loadSheet(id, dataUrl) {
   if(!SH[id]) return;
@@ -116,7 +110,6 @@ function loadSheet(id, dataUrl) {
   SH[id].img.src = dataUrl;
 }
 
-// --- LÓGICA DEL JUEGO ---
 function mk(id,x,f,ctl){
   return{id,ch:CH[id],x,y:G,vx:0,vy:0,hp:100,m:0,f,ctl,a:null,stun:0,frz:0,blk:false,wins:0,anim:0,ai:{t:0,b:0}}
 }
@@ -284,45 +277,38 @@ function step(dt){
   shake=Math.max(0,shake-dt*30);
 }
 
-// --- RENDERIZADO ---
 function drawChar(f) {
   if(!f) return;
   const sheet = SH[f.id];
   
-  // Si el sprite cargó correctamente, lo dibujamos
   if(sheet && sheet.ok && sheet.F.length > 0){
     let idx = 0;
-    // Lógica de animación
     if(f.stun > 0) idx = 9; 
     else if(f.a) {
-      if(f.a.k === 'l') idx = 10; // Golpe liviano
-      else if(f.a.k === 'h') idx = 9; // Golpe fuerte / impacto
-      else if(f.a.k === 's') idx = 8; // Especial
+      if(f.a.k === 'l') idx = 10;
+      else if(f.a.k === 'h') idx = 9;
+      else if(f.a.k === 's') idx = 8;
     } 
-    else if(f.blk) idx = 11; // Bloqueo
-    else if(f.vx !== 0) idx = 4 + (Math.floor(f.anim * 10) % 4); // Caminar
-    else idx = Math.floor(f.anim * 5) % 4; // Quieto
+    else if(f.blk) idx = 11;
+    else if(f.vx !== 0) idx = 4 + (Math.floor(f.anim * 10) % 4);
+    else idx = Math.floor(f.anim * 5) % 4;
     
-    // Asegurarnos de que el índice exista en el arreglo
     if(idx >= sheet.F.length) idx = 0;
     const rect = sheet.F[idx];
     const sc = sheet.sc || 1;
     
     X.save();
-    X.translate(f.x, f.y); // Mover al suelo
-    X.scale(f.f * sc, sc); // Escalar y girar según dirección (f.f)
-    // Dibujar usando el punto de anclaje (cx, cy) del rectángulo
+    X.translate(f.x, f.y);
+    X.scale(f.f * sc, sc);
     X.drawImage(sheet.img, rect[0], rect[1], rect[2], rect[3], -rect[4], -rect[5], rect[2], rect[3]);
     X.restore();
   } else {
-    // Respaldo visual por si no hay imagen
     X.fillStyle = f.ch.c;
     X.fillRect(f.x - 20, f.y - 90, 40, 90);
     X.fillStyle = f.ch.c2;
     X.fillRect(f.x - 10 + (f.f>0?10:-10), f.y - 80, 10, 10); 
   }
   
-  // Barra de energía
   X.fillStyle = "#333"; X.fillRect(f.x - 30, f.y - 125, 60, 6);
   X.fillStyle = f.ch.c2; X.fillRect(f.x - 30, f.y - 125, f.m * .6, 6);
 }
@@ -330,26 +316,21 @@ function drawChar(f) {
 function drawUI() {
   if(!p1 || !p2) return;
   
-  // Vida Jugador 1
   X.fillStyle = "#222"; X.fillRect(30, 30, 300, 20);
   X.fillStyle = p1.ch.c; X.fillRect(30, 30, p1.hp * 3, 20);
   X.fillStyle = "#fff"; X.font = "20px 'IM Fell English', serif"; X.fillText(p1.ch.n, 30, 20);
   
-  // Vida Jugador 2
   X.fillStyle = "#222"; X.fillRect(W-330, 30, 300, 20);
   X.fillStyle = p2.ch.c; X.fillRect(W-330 + (300 - p2.hp*3), 30, p2.hp * 3, 20);
   X.fillStyle = "#fff"; X.textAlign = "right"; X.fillText(p2.ch.n, W-30, 20); X.textAlign = "left";
   
-  // Timer
   X.fillStyle = "#fff"; X.font = "30px 'IM Fell English SC', serif"; X.textAlign = "center";
   X.fillText(Math.ceil(timer), W/2, 45);
   X.textAlign = "left";
   
-  // Rondas (puntos)
   for(let i=0; i<p1.wins; i++){ X.fillStyle = p1.ch.c2; X.beginPath(); X.arc(W/2 - 40 - i*20, 75, 6, 0, Math.PI*2); X.fill(); }
   for(let i=0; i<p2.wins; i++){ X.fillStyle = p2.ch.c2; X.beginPath(); X.arc(W/2 + 40 + i*20, 75, 6, 0, Math.PI*2); X.fill(); }
   
-  // Mensajes
   if(msgT > 0 && msg) {
     X.fillStyle = "rgba(0,0,0,0.5)"; X.fillRect(0, H/2 - 40, W, 80);
     X.fillStyle = "#e8dcc4"; X.font = "60px 'IM Fell English SC', serif"; X.textAlign = "center";
@@ -361,36 +342,28 @@ function drawUI() {
 function draw(){
   X.clearRect(0,0,W,H);
   
-  // Fondo
   X.fillStyle = "#1a1025"; X.fillRect(0,0,W,H);
   X.fillStyle = "#2a1a3a"; X.fillRect(0,G,W,H-G);
   
   if(S!=="menu"){
-    // Efectos
     for(const q of FX){ X.fillStyle = q.c; X.globalAlpha = q.l * 2; X.fillRect(q.x, q.y, 4, 4); }
     X.globalAlpha = 1;
     
-    // Proyectiles
     for(const p of P){
       X.fillStyle = p.id==="irae" ? "#ffb347" : "#9fdcff";
       X.beginPath(); X.arc(p.x, p.y, 12, 0, Math.PI*2); X.fill();
     }
     
-    // Personajes
     drawChar(p1); drawChar(p2);
-    
-    // UI
     drawUI();
   }
   
-  // Shake
   if(shake > 0) {
     X.fillStyle = "rgba(255,255,255," + (shake/100) + ")";
     X.fillRect(0,0,W,H);
   }
 }
 
-// Bucle principal
 let lastTime = performance.now();
 function loop(time) {
   let dt = (time - lastTime) / 1000;
@@ -403,7 +376,6 @@ function loop(time) {
   requestAnimationFrame(loop);
 }
 
-// Iniciar
 showMenu();
 requestAnimationFrame(loop);
 </script>
