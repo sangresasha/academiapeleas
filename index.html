@@ -6,27 +6,21 @@
 <title>Liber Depravatorum: Duelo en la Academia</title>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0714;--ink:#e8dcc4;--mut:#9a8fa8;--line:#3a2a4a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0714;--ink:#e8dcc4;--mut:#9a8fa8;--line:#3a2a4a}}
-:root[data-theme="dark"]{--bg:#0d0714;--ink:#e8dcc4;--mut:#9a8fa8;--line:#3a2a4a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#0d0714;--ink:#e8dcc4;--mut:#9a8fa8;--line:#3a2a4a}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"IM Fell English",Georgia,serif}
 #stage{position:relative;max-width:960px;margin:0 auto}
 canvas{width:100%;display:block;border:1px solid var(--line)}
 #menu{position:absolute;inset:0;background:rgba(10,5,18,.94);overflow:auto;padding:14px;text-align:center}
-h1{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,44px);letter-spacing:.06em;margin:4px 0 0}
+h1{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clamp(26px,5vw,44px);margin:4px 0 0}
 .mir{display:inline-block;transform:scaleX(-1);color:var(--mut);font-style:italic;margin:2px 0 10px}
 #roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px auto;max-width:800px}
-.card{background:#150b20;border:2px solid var(--c);color:var(--ink);padding:10px;cursor:pointer;font:inherit;text-align:left;border-radius:2px}
-.card:hover,.card:focus-visible{background:#22112f;outline:2px solid var(--c2);outline-offset:2px}
-.card b{font-family:"IM Fell English SC",Georgia,serif;font-size:18px;font-weight:400;color:var(--c2)}
+.card{background:#150b20;border:2px solid var(--c);color:var(--ink);padding:10px;cursor:pointer;text-align:left}
+.card:hover{background:#22112f;outline:2px solid var(--c2)}
+.card b{font-family:"IM Fell English SC",Georgia,serif;font-size:18px;color:var(--c2)}
 .card i{display:block;color:var(--mut);font-size:13px;margin:2px 0 6px}
 .card span{font-size:14px}
 #mode{font:inherit;background:none;color:var(--ink);border:1px solid var(--mut);padding:6px 14px;cursor:pointer;margin:4px}
 #help{font-size:14px;color:var(--mut);max-width:700px;margin:8px auto;line-height:1.5}
-#ask{margin:8px 0 0}
-#sheets{font-size:14px;color:var(--mut);margin:10px 0}
-#sheets select,#sheets input{font:inherit;color:var(--ink);background:#150b20;border:1px solid var(--mut);padding:4px}
 </style>
 </head>
 <body>
@@ -35,101 +29,80 @@ h1{font-family:"IM Fell English SC",Georgia,serif;font-weight:400;font-size:clam
   <div id="menu">
     <h1>Liber Depravatorum</h1>
     <div class="mir">laieb deprav’ae</div>
-    <div>Duelo en la Academia, demo de combate</div>
+    <div>Duelo en la Academia</div>
     <p id="ask"></p>
     <div id="roster"></div>
     <button id="mode"></button>
-    <div id="sheets">
-      <select id="sheetsel"></select> 
-      <label><input type="file" id="sheetfile" accept="image/png,image/webp"> Cargar hoja de sprites manual</label>
-    </div>
     <div id="help">
-      <b>Jugador 1:</b> A/D mover, W saltar, S bloquear, F golpe, G golpe fuerte, H especial.<br>
-      <b>Jugador 2:</b> flechas, K golpe, L fuerte, ; especial.
+      <b>Jugador 1:</b> A/D mover, W saltar, S bloquear, F golpe, G fuerte, H especial.<br>
+      <b>Jugador 2:</b> flechas, K golpe, L fuerte, ; especial.<br><br>
+      <i>Asegurate de que los archivos <b>naamah.png</b> e <b>irae.png</b> estén escritos exactamente así (minúsculas) y en la misma carpeta que este HTML.</i>
     </div>
   </div>
 </div>
 
 <script>
 const C=document.getElementById("c"),X=C.getContext("2d"),W=960,H=540,G=450;
-
 const CH={
-  irae:{n:"Irae",t:"La Espada Ámbar, Hija del Dragón",c:"#c9651a",c2:"#ffb347",spd:260,sp:"Llama del Dragón",d:"Lanza fuego"},
-  morgana:{n:"Morgana Cellisca",t:"La Bruja de Invierno",c:"#3f7fa8",c2:"#9fdcff",spd:240,sp:"Ventisca",d:"Hielo que ralentiza"},
-  naamah:{n:"Naamah",t:"La niña buitre",c:"#8e1027",c2:"#ff5a6e",spd:300,sp:"Colmillo",d:"Embiste y roba vida"}
+  irae:{n:"Irae",t:"La Espada Ámbar",c:"#c9651a",c2:"#ffb347",spd:260,sp:"Llama",d:"Fuego"},
+  morgana:{n:"Morgana",t:"La Bruja de Invierno",c:"#3f7fa8",c2:"#9fdcff",spd:240,sp:"Ventisca",d:"Hielo"},
+  naamah:{n:"Naamah",t:"La niña buitre",c:"#8e1027",c2:"#ff5a6e",spd:300,sp:"Colmillo",d:"Embiste"}
 };
-
 const K={},KP={};
 const C1={l:"KeyA",r:"KeyD",u:"KeyW",d:"KeyS",a:"KeyF",b:"KeyG",c:"KeyH"};
 const C2={l:"ArrowLeft",r:"ArrowRight",u:"ArrowUp",d:"ArrowDown",a:"KeyK",b:"KeyL",c:"Semicolon"};
 
 addEventListener("keydown",e=>{
   if(e.code.startsWith("Arrow")||e.code==="Space")e.preventDefault();
-  if(!K[e.code])KP[e.code]=1;
-  K[e.code]=1;
+  if(!K[e.code])KP[e.code]=1; K[e.code]=1;
   if(e.code==="Enter"&&S==="end")showMenu()
 });
 addEventListener("keyup",e=>K[e.code]=0);
 
-let S="menu",p1,p2,rnd=1,timer=60,msg="",msgT=0,introT=0,koT=0,win=null,twoP=false,pick=0,ids=[],shake=0;
+let S="menu",p1,p2,rnd=1,timer=60,msg="",msgT=0,introT=0,koT=0,win=null,twoP=false,ids=[],shake=0;
 let P=[],FX=[];
 const $=id=>document.getElementById(id);
 
+// --- SISTEMA DE SPRITES MEJORADO ---
 const SH = {
   irae: { ok:false, img:new Image(), sc:1, F:[] },
   morgana: { ok:false, img:new Image(), sc:1, F:[] },
   naamah: { ok:false, img:new Image(), sc:0.45, F:[] }
 };
 
+// Cuadros de Irae (1 fila de 12)
 SH.irae.F = [[0,0,142,190,60.5,189.0],[145,0,135,190,59.5,189.0],[283,0,129,190,56.4,189.0],[415,0,137,190,59.4,189.0],
              [555,0,151,184,60.3,183.0],[709,0,149,185,60.1,184.8],[861,0,152,181,58.8,180.6],[1016,0,148,181,64.1,180.0],
              [1167,0,188,186,79.5,185.4],[1358,0,224,185,104.2,184.2],[1585,0,185,162,78.2,161.4],[1773,0,142,189,80.5,188.4]];
-
+// Cuadros de Naamah (4x3)
 SH.naamah.F = [
   [0,0,384,341,192,330], [384,0,384,341,192,330], [768,0,384,341,192,330], [1152,0,384,341,192,330],
   [0,341,384,341,192,330], [384,341,384,341,192,330], [768,341,384,341,192,330], [1152,341,384,341,192,330],
   [0,682,384,341,192,330], [384,682,384,341,192,330], [768,682,384,341,192,330], [1152,682,384,341,192,330]
 ];
+SH.morgana.F = SH.irae.F; // Morgana usa Irae por ahora
 
-SH.morgana.F = SH.irae.F; // Morgana usa los cuadros de Irae por ahora
-
-// --- CARGA AUTOMÁTICA DE IMÁGENES ---
-// Los "./" aseguran que busque en la misma carpeta que el index.html
-SH.irae.img.onload = () => SH.irae.ok = true;
+// CARGA AUTOMÁTICA (en minúsculas y con ./ para evitar problemas)
 SH.irae.img.src = "./irae.png";
+SH.irae.img.onload = () => SH.irae.ok = true;
 
-SH.morgana.img.onload = () => SH.morgana.ok = true;
 SH.morgana.img.src = "./morgana.png";
+SH.morgana.img.onload = () => SH.morgana.ok = true;
 
-SH.naamah.img.onload = () => SH.naamah.ok = true;
 SH.naamah.img.src = "./naamah.png";
+SH.naamah.img.onload = () => SH.naamah.ok = true;
 
-function loadSheet(id, dataUrl) {
-  if(!SH[id]) return;
-  SH[id].img.onload = () => { SH[id].ok = true; };
-  SH[id].img.src = dataUrl;
-}
-
-function mk(id,x,f,ctl){
-  return{id,ch:CH[id],x,y:G,vx:0,vy:0,hp:100,m:0,f,ctl,a:null,stun:0,frz:0,blk:false,wins:0,anim:0,ai:{t:0,b:0}}
-}
+// --- LÓGICA DEL JUEGO ---
+function mk(id,x,f,ctl){return{id,ch:CH[id],x,y:G,vx:0,vy:0,hp:100,m:0,f,ctl,a:null,stun:0,frz:0,blk:false,wins:0,anim:0,ai:{t:0,b:0}}}
 
 function showMenu(){
-  S="menu";pick=0;ids=[];
+  S="menu";ids=[];
   $("menu").style.display="block";
-  $("ask").textContent=twoP?"Jugador 1, elegí tu combatiente":"Elegí tu combatiente";
-  $("mode").textContent=twoP?"Rival: segundo jugador":"Rival: la Academia (máquina)"
+  $("ask").textContent=twoP?"Jugador 1, elegí":"Elegí combatiente";
+  $("mode").textContent=twoP?"Rival: Jugador 2":"Rival: Máquina"
 }
 
-$("sheetsel").innerHTML=Object.keys(CH).map(k=>`<option value="${k}">${CH[k].n}</option>`).join("");
-$("sheetfile").onchange=e=>{
-  const f=e.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=()=>loadSheet($("sheetsel").value,r.result);
-  r.readAsDataURL(f);e.target.value=""
-};
 $("mode").onclick=()=>{twoP=!twoP;showMenu()};
-
 $("roster").innerHTML=Object.keys(CH).map(k=>{
   const c=CH[k];
   return `<button class="card" data-k="${k}" style="--c:${c.c};--c2:${c.c2}"><b>${c.n}</b><i>${c.t}</i><span>${c.sp}: ${c.d}</span></button>`
@@ -137,20 +110,15 @@ $("roster").innerHTML=Object.keys(CH).map(k=>{
 
 document.querySelectorAll(".card").forEach(b=>b.onclick=()=>{
   ids.push(b.dataset.k);
-  if(twoP&&ids.length<2){$("ask").textContent="Jugador 2, elegí tu combatiente";return}
-  if(!twoP){
-    const o=Object.keys(CH).filter(k=>k!==ids[0]);
-    ids.push(o[Math.random()*o.length|0])
-  }
+  if(twoP&&ids.length<2){$("ask").textContent="Jugador 2, elegí";return}
+  if(!twoP){const o=Object.keys(CH).filter(k=>k!==ids[0]);ids.push(o[Math.random()*o.length|0])}
   $("menu").style.display="none";
   p1=mk(ids[0],260,1,C1);p2=mk(ids[1],700,-1,twoP?C2:null);
   rnd=1;newRound();
 });
 
 function newRound(){
-  for(const f of[p1,p2]){
-    f.hp=100;f.m=0;f.a=null;f.stun=0;f.frz=0;f.vx=f.vy=0;f.y=G;
-  }
+  for(const f of[p1,p2]){f.hp=100;f.m=0;f.a=null;f.stun=0;f.frz=0;f.vx=f.vy=0;f.y=G}
   p1.x=260;p2.x=700;p1.f=1;p2.f=-1;P=[];timer=60;S="intro";introT=1.6;msg="Ronda "+rnd;msgT=1.6;
 }
 
@@ -175,10 +143,7 @@ function spark(x,y,c,n){for(let i=0;i<n;i++)FX.push({x,y,vx:(Math.random()-.5)*4
 function hit(a,d,dmg,kb,g,fx){
   const s=Math.sign(d.x-a.x)||1;
   if(d.blk&&d.f===-s){dmg*=.15;kb*=.4;d.vx=s*kb;spark(d.x-s*20,d.y-90,"#9bb",6)}
-  else{
-    d.stun=.3;d.vx=s*kb;spark(d.x,d.y-90,a.ch.c2,14);shake=7;
-    if(fx==="frz")d.frz=2.5;
-  }
+  else{d.stun=.3;d.vx=s*kb;spark(d.x,d.y-90,a.ch.c2,14);shake=7;if(fx==="frz")d.frz=2.5}
   d.hp=Math.max(0,d.hp-dmg);a.m=Math.min(100,a.m+g);d.m=Math.min(100,d.m+dmg*.6);
   if(d.hp<=0)d.stun=99;
 }
@@ -197,9 +162,7 @@ function upd(f,o,dt,i){
     const sp=f.ch.spd*(f.frz>0?.45:1);
     f.vx=(i.r-i.l)*sp;
     if(i.up&&!air)f.vy=-760;
-    if(i.l1)start(f,"l");
-    else if(i.h1)start(f,"h");
-    else if(i.s1&&f.m>=50)start(f,"s");
+    if(i.l1)start(f,"l"); else if(i.h1)start(f,"h"); else if(i.s1&&f.m>=50)start(f,"s");
   } else if(free&&f.blk) f.vx=0;
   
   if(f.a){
@@ -208,17 +171,11 @@ function upd(f,o,dt,i){
     if(a.k!=="s"){
       if(!a.hit&&a.t>D.s&&a.t<D.e&&near(f,o,D.r)){a.hit=1;hit(f,o,D.d,D.kb,D.g)}
       f.vx*=.8;
-    }
-    else if(f.id==="naamah"){
-      if(a.t<.3){f.vx=f.f*650;if(!a.hit&&near(f,o,60)){a.hit=1;hit(f,o,12,260,0);f.hp=Math.min(100,f.hp+8)}}
-      else f.vx=0;
-    }
-    else{
+    } else if(f.id==="naamah"){
+      if(a.t<.3){f.vx=f.f*650;if(!a.hit&&near(f,o,60)){a.hit=1;hit(f,o,12,260,0);f.hp=Math.min(100,f.hp+8)}} else f.vx=0;
+    } else {
       f.vx=0;
-      if(!a.fired&&a.t>.2){
-        a.fired=1;
-        P.push({x:f.x+f.f*50,y:f.y-85,vx:f.f*(f.id==="irae"?640:430),o:f,id:f.id})
-      }
+      if(!a.fired&&a.t>.2){a.fired=1;P.push({x:f.x+f.f*50,y:f.y-85,vx:f.f*(f.id==="irae"?640:430),o:f,id:f.id})}
     }
     if(a.t>=a.tot)f.a=null;
   }
@@ -232,7 +189,6 @@ function upd(f,o,dt,i){
 function step(dt){
   const e={l:0,r:0,up:0,down:0,l1:0,h1:0,s1:0},go=S==="fight";
   const i1=go?rd(p1.ctl):e,i2=go?(p2.ctl?rd(p2.ctl):ai(p2,p1,dt)):e;
-  
   if(go){ upd(p1,p2,dt,i1); upd(p2,p1,dt,i2); }
   
   if(p1&&p2&&p1.y>=G&&p2.y>=G){
@@ -243,40 +199,28 @@ function step(dt){
   if(go){
     for(const p of P){
       p.x+=p.vx*dt;const o=p.o===p1?p2:p1;
-      if(Math.abs(p.x-o.x)<40&&Math.abs(p.y-(o.y-80))<80){
-        p.dead=1;hit(p.o,o,p.id==="irae"?11:8,200,6,p.id==="morgana"?"frz":null)
-      }
+      if(Math.abs(p.x-o.x)<40&&Math.abs(p.y-(o.y-80))<80){p.dead=1;hit(p.o,o,p.id==="irae"?11:8,200,6,p.id==="morgana"?"frz":null)}
       if(p.x<-50||p.x>W+50)p.dead=1;
     }
     P=P.filter(p=>!p.dead);
   }
-  
   for(const q of FX){q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=600*dt;q.l-=dt}
   FX=FX.filter(q=>q.l>0);
   
-  if(S==="intro"){
-    introT-=dt;
-    if(introT<=0){S="fight";msg="¡Pelea!";msgT=.8}
-  }
+  if(S==="intro"){introT-=dt;if(introT<=0){S="fight";msg="¡Pelea!";msgT=.8}}
   else if(S==="fight"){
     timer-=dt;
     if(p1.hp<=0||p2.hp<=0||timer<=0){
       S="ko";koT=2.4;win=p1.hp>p2.hp?p1:p2.hp>p1.hp?p2:null;
-      msg=p1.hp<=0||p2.hp<=0?"K.O.":"Se acabó el tiempo";
-      if(win)win.wins++;msgT=2.4;
+      msg=p1.hp<=0||p2.hp<=0?"K.O.":"Tiempo";if(win)win.wins++;msgT=2.4;
     }
   }
-  else if(S==="ko"){
-    koT-=dt;
-    if(koT<=0){
-      if(win&&win.wins>=2){S="end";msg=win.ch.n+" vence. Enter para volver";msgT=99}
-      else{rnd++;newRound()}
-    }
-  }
+  else if(S==="ko"){koT-=dt;if(koT<=0){if(win&&win.wins>=2){S="end";msg=win.ch.n+" vence. Enter";msgT=99}else{rnd++;newRound()}}}
   if(msgT>0)msgT-=dt;
   shake=Math.max(0,shake-dt*30);
 }
 
+// --- DIBUJADO ---
 function drawChar(f) {
   if(!f) return;
   const sheet = SH[f.id];
@@ -303,10 +247,15 @@ function drawChar(f) {
     X.drawImage(sheet.img, rect[0], rect[1], rect[2], rect[3], -rect[4], -rect[5], rect[2], rect[3]);
     X.restore();
   } else {
-    X.fillStyle = f.ch.c;
+    // Fallback: Rectángulo rojo si no cargó la imagen
+    X.fillStyle = "red";
     X.fillRect(f.x - 20, f.y - 90, 40, 90);
-    X.fillStyle = f.ch.c2;
-    X.fillRect(f.x - 10 + (f.f>0?10:-10), f.y - 80, 10, 10); 
+    X.fillStyle = "white";
+    X.font = "12px sans-serif";
+    X.textAlign = "center";
+    X.fillText("FALTA:", f.x, f.y - 100);
+    X.fillText(f.id + ".png", f.x, f.y - 80);
+    X.textAlign = "left";
   }
   
   X.fillStyle = "#333"; X.fillRect(f.x - 30, f.y - 125, 60, 6);
@@ -315,7 +264,6 @@ function drawChar(f) {
 
 function drawUI() {
   if(!p1 || !p2) return;
-  
   X.fillStyle = "#222"; X.fillRect(30, 30, 300, 20);
   X.fillStyle = p1.ch.c; X.fillRect(30, 30, p1.hp * 3, 20);
   X.fillStyle = "#fff"; X.font = "20px 'IM Fell English', serif"; X.fillText(p1.ch.n, 30, 20);
@@ -328,9 +276,6 @@ function drawUI() {
   X.fillText(Math.ceil(timer), W/2, 45);
   X.textAlign = "left";
   
-  for(let i=0; i<p1.wins; i++){ X.fillStyle = p1.ch.c2; X.beginPath(); X.arc(W/2 - 40 - i*20, 75, 6, 0, Math.PI*2); X.fill(); }
-  for(let i=0; i<p2.wins; i++){ X.fillStyle = p2.ch.c2; X.beginPath(); X.arc(W/2 + 40 + i*20, 75, 6, 0, Math.PI*2); X.fill(); }
-  
   if(msgT > 0 && msg) {
     X.fillStyle = "rgba(0,0,0,0.5)"; X.fillRect(0, H/2 - 40, W, 80);
     X.fillStyle = "#e8dcc4"; X.font = "60px 'IM Fell English SC', serif"; X.textAlign = "center";
@@ -341,38 +286,24 @@ function drawUI() {
 
 function draw(){
   X.clearRect(0,0,W,H);
-  
   X.fillStyle = "#1a1025"; X.fillRect(0,0,W,H);
   X.fillStyle = "#2a1a3a"; X.fillRect(0,G,W,H-G);
   
   if(S!=="menu"){
     for(const q of FX){ X.fillStyle = q.c; X.globalAlpha = q.l * 2; X.fillRect(q.x, q.y, 4, 4); }
     X.globalAlpha = 1;
-    
-    for(const p of P){
-      X.fillStyle = p.id==="irae" ? "#ffb347" : "#9fdcff";
-      X.beginPath(); X.arc(p.x, p.y, 12, 0, Math.PI*2); X.fill();
-    }
-    
-    drawChar(p1); drawChar(p2);
-    drawUI();
+    for(const p of P){ X.fillStyle = p.id==="irae" ? "#ffb347" : "#9fdcff"; X.beginPath(); X.arc(p.x, p.y, 12, 0, Math.PI*2); X.fill(); }
+    drawChar(p1); drawChar(p2); drawUI();
   }
-  
-  if(shake > 0) {
-    X.fillStyle = "rgba(255,255,255," + (shake/100) + ")";
-    X.fillRect(0,0,W,H);
-  }
+  if(shake > 0) { X.fillStyle = "rgba(255,255,255," + (shake/100) + ")"; X.fillRect(0,0,W,H); }
 }
 
 let lastTime = performance.now();
 function loop(time) {
-  let dt = (time - lastTime) / 1000;
-  lastTime = time;
+  let dt = (time - lastTime) / 1000; lastTime = time;
   if(dt > 0.1) dt = 0.1;
-  
   if(S !== "menu") step(dt);
   draw();
-  
   requestAnimationFrame(loop);
 }
 
