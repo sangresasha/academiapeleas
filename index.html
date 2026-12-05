@@ -65,8 +65,8 @@ let onTitle=false,S="menu",p1,p2,rnd=1,timer=60,msg="",msgT=0,introT=0,koT=0,win
 let P=[],PT=[],GH=[],AM=0;let GT=0,hs=0,hsF=null,hsLv=1,hz=0,CD={o:null,n:0,t:0,p:0};const MAXP=800;
 const $=id=>document.getElementById(id);
 function mk(id,x,f,ctl){return{id,ch:CH[id],x,y:G,vx:0,vy:0,hp:100,m:0,f,ctl,a:null,stun:0,frz:0,blk:false,wins:0,anim:0,ph:0,lean:0,sy:1,hr:0,bl:0,dt:0,fz:0,gt:0,kd:0,inv:0,lau:0,jug:0,cmb:0,dj:0,adu:0,ad:0,gd:0,adDir:1,gdDir:1,chain:0,ai:{t:0,b:0}}}
-function showTitle(){onTitle=true;S="menu";$("menu").style.display="none";$("title").style.display="flex";$("tcontrols").style.display="none"}
-function showMenu(){onTitle=false;S="menu";$("title").style.display="none";pick=0;ids=[];$("menu").style.display="block";$("ask").textContent=twoP?"Jugador 1, elegí tu combatiente":"Elegí tu combatiente";$("mode").textContent=twoP?"Rival: segundo jugador":"Rival: la Academia (máquina)"}
+function showTitle(){onTitle=true;C.style.borderColor="transparent";S="menu";$("menu").style.display="none";$("title").style.display="flex";$("tcontrols").style.display="none"}
+function showMenu(){onTitle=false;C.style.borderColor="";S="menu";$("title").style.display="none";pick=0;ids=[];$("menu").style.display="block";$("ask").textContent=twoP?"Jugador 1, elegí tu combatiente":"Elegí tu combatiente";$("mode").textContent=twoP?"Rival: segundo jugador":"Rival: la Academia (máquina)"}
 $("play").onclick=showMenu;$("tctl").onclick=()=>{const t=$("tcontrols");t.innerHTML=$("help").innerHTML;t.style.display=t.style.display==="block"?"none":"block"};
 $("mode").onclick=()=>{twoP=!twoP;showMenu()};
 $("roster").innerHTML=Object.keys(CH).map(k=>{const c=CH[k];return `<button class="card orn" data-k="${k}" style="--c:${c.c};--c2:${c.c2}"><b>${c.n}</b><i>${c.t}</i><span>${c.sp}: ${c.d}</span></button>`}).join("");
