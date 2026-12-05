@@ -57,6 +57,9 @@ h1{color:#ff3b3b;text-shadow:0 0 12px #7a0e14;font-family:"IM Fell English SC",G
 .touch #tfs{display:block}
 #rot{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;background:#050304;color:#f2dede;font:22px "IM Fell English SC",Georgia,serif;text-align:center;letter-spacing:.1em;gap:12px}
 @media (orientation:portrait){body.touch #rot{display:flex}}
+@media (orientation:portrait) and (hover:none) and (pointer:coarse){#rot{display:flex}}
+#rot .ph{width:46px;height:78px;border:3px solid #cfcfd8;border-radius:9px;box-shadow:0 0 14px rgba(225,27,34,.6);animation:rotph 2.2s ease-in-out infinite}
+@keyframes rotph{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
 </style></head><body>
 <div id="stage"><canvas id="c" width="960" height="540"></canvas>
 <div id="title"><h2>Liber Violentiae</h2><div class="sub">Duelo en la Academia</div>
@@ -78,7 +81,7 @@ h1{color:#ff3b3b;text-shadow:0 0 12px #7a0e14;font-family:"IM Fell English SC",G
 <div class="b" data-k="KeyG" style="right:0;bottom:0">Fuerte</div></div>
 </div>
 <button id="tfs" aria-label="Pantalla completa">&#9974;</button>
-<div id="rot"><div>Girá el celular</div><div style="font-size:14px;color:#b08a8a">Se juega en horizontal</div></div>
+<div id="rot"><div class="ph"></div><div>Girá el celular</div><div style="font-size:14px;color:#b08a8a">Se juega en horizontal</div></div>
 <script>
 const TOUCH=matchMedia("(pointer:coarse)").matches||"ontouchstart"in window;if(TOUCH)document.body.classList.add("touch");
 const C=document.getElementById("c"),X=C.getContext("2d"),W=960,H=540,G=450;
@@ -98,7 +101,7 @@ const $=id=>document.getElementById(id);
 function mk(id,x,f,ctl){return{id,ch:CH[id],x,y:G,vx:0,vy:0,hp:100,m:0,f,ctl,a:null,stun:0,frz:0,blk:false,wins:0,anim:0,ph:0,lean:0,sy:1,hr:0,bl:0,dt:0,fz:0,gt:0,kd:0,inv:0,lau:0,jug:0,cmb:0,dj:0,adu:0,ad:0,gd:0,adDir:1,gdDir:1,chain:0,ai:{t:0,b:0}}}
 function showTitle(){onTitle=true;C.style.borderColor="transparent";S="menu";$("menu").style.display="none";$("title").style.display="flex";$("tcontrols").style.display="none"}
 function showMenu(){onTitle=false;C.style.borderColor="";S="menu";$("title").style.display="none";pick=0;ids=[];$("menu").style.display="block";$("ask").textContent=twoP?"Jugador 1, elegí tu combatiente":"Elegí tu combatiente";$("mode").textContent=twoP?"Rival: segundo jugador":"Rival: la Academia (máquina)"}
-$("play").onclick=showMenu;$("tctl").onclick=()=>{const t=$("tcontrols");t.innerHTML=$("help").innerHTML;t.style.display=t.style.display==="block"?"none":"block"};
+$("play").onclick=()=>{if(TOUCH){const el=document.documentElement;try{(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}catch(_){}try{screen.orientation.lock("landscape").catch(()=>{})}catch(_){}}showMenu()};$("tctl").onclick=()=>{const t=$("tcontrols");t.innerHTML=$("help").innerHTML;t.style.display=t.style.display==="block"?"none":"block"};
 $("mode").onclick=()=>{twoP=!twoP;showMenu()};
 $("roster").innerHTML=Object.keys(CH).map(k=>{const c=CH[k];return `<button class="card orn" data-k="${k}" style="--c:${c.c};--c2:${c.c2}"><b>${c.n}</b><i>${c.t}</i><span>${c.sp}: ${c.d}</span></button>`}).join("");
 document.querySelectorAll(".card").forEach(b=>b.onclick=()=>{
