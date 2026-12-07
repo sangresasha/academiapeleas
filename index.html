@@ -231,7 +231,7 @@ html,body{background:#000!important}
 <div id="stg"><div class="shdr"><span id="stgh">Elige el escenario</span></div><div id="stgc"></div><div class="sft" id="stgf">← → elegir &nbsp;·&nbsp; Enter confirmar &nbsp;·&nbsp; Esc volver</div><button id="stgb" class="sbk">◀ Volver</button></div>
 <div id="vs"><div class="vsl" id="vsl"></div><div class="vsm">VS</div><div class="vsr" id="vsr"></div></div>
 
-<div id="help" style="display:none"><b>Esc:</b> pausa (Continuar o Menú principal).<br><b>PC:</b> A izquierda, D derecha, W saltar (doble salto), S agacharse y bloquear, <b>U</b> ligero, <b>I</b> fuerte, <b>O</b> lanzador, <b>P Ulti</b> (cada nivel cuesta 100 de barra; S+P = nivel máximo), <b>L</b> dash (también en el aire), S+U disparo.<br><b>Golpe con dash:</b> L y enseguida U o I (en el suelo y en el aire); si conecta, podés volver a hacer dash y seguir el combo.<br><b>Golpe aéreo:</b> saltá y golpeá (W, después U).<br><b>Estilo:</b> variá los golpes para subir de rango (D a SSS): más daño y más barra. <b>Esquiva:</b> E (J2: ') o doble toque ↓; esquivar justo antes de un golpe frena el tiempo y tu siguiente golpe pega más. <b>Direcciones:</b> hacia el rival + ligero/fuerte = embestida; hacia atrás + ligero = golpe que lanza. Golpe aéreo ligero te mantiene flotando; el aéreo fuerte hace rebotar al rival.<br><b>Celular:</b> cruceta a la izquierda (▲ salta, ▼ bloquea; saltá y tocá Ligero o Fuerte para golpear en el aire; botón Dash o doble toque ◀ ▶) y botones a la derecha. <b>Lanz.</b> es el lanzador; mantené ▼ y tocá Ligero para disparar.<br><b>Mando (gamepad):</b> cruceta o stick mueve, A salta, X ligero, Y fuerte, B lanzador, RB o RT Ulti, LB esquiva, LT dash, Start = Enter. Mando 1 es J1 y mando 2 es J2. En los menús: A confirma, B cancela.<br><b>Jugador 2:</b> flechas; teclado numérico 1 ligero, 2 fuerte, ↓+2 lanzador, 3 Ulti, 0 dash.<br>Combo base: U, U, I, O (lanza), W (salto), U, U, I en el aire. Cancelá cualquier golpe conectado en una ulti. Gana quien lleve dos rondas.</div>
+<div id="help" style="display:none"><b>Esc:</b> pausa (Continuar o Menú principal).<br><b>PC:</b> A izquierda, D derecha, W saltar (doble salto), S agacharse y bloquear (<b>PARRY:</b> tocá S justo cuando llega el golpe, anula el daño, aturde al rival y habilita el contraataque), <b>U</b> ligero, <b>I</b> fuerte, <b>O</b> lanzador, <b>P Ulti</b> (cada nivel cuesta 100 de barra; S+P = nivel máximo), <b>L</b> dash (también en el aire), S+U disparo.<br><b>Golpe con dash:</b> L y enseguida U o I (en el suelo y en el aire); si conecta, podés volver a hacer dash y seguir el combo.<br><b>Golpe aéreo:</b> saltá y golpeá (W, después U).<br><b>Estilo:</b> variá los golpes para subir de rango (D a SSS): más daño y más barra. <b>Esquiva:</b> E (J2: ') o doble toque ↓; esquivar justo antes de un golpe frena el tiempo y tu siguiente golpe pega más. <b>Direcciones:</b> hacia el rival + ligero/fuerte = embestida; hacia atrás + ligero = golpe que lanza. Golpe aéreo ligero te mantiene flotando; el aéreo fuerte hace rebotar al rival.<br><b>Celular:</b> cruceta a la izquierda (▲ salta, ▼ bloquea; saltá y tocá Ligero o Fuerte para golpear en el aire; botón Dash o doble toque ◀ ▶) y botones a la derecha. <b>Lanz.</b> es el lanzador; mantené ▼ y tocá Ligero para disparar.<br><b>Mando (gamepad):</b> cruceta o stick mueve, A salta, X ligero, Y fuerte, B lanzador, RB o RT Ulti, LB esquiva, LT dash, Start = Enter. Mando 1 es J1 y mando 2 es J2. En los menús: A confirma, B cancela.<br><b>Jugador 2:</b> flechas; teclado numérico 1 ligero, 2 fuerte, ↓+2 lanzador, 3 Ulti, 0 dash.<br>Combo base: U, U, I, O (lanza), W (salto), U, U, I en el aire. Cancelá cualquier golpe conectado en una ulti. Gana quien lleve dos rondas.</div>
 </div>
 <div id="tc"><div class="dp">
 <div class="b" data-k="KeyW" style="left:34%;top:0">&#9650;</div>
@@ -527,7 +527,14 @@ let kx=0;
 function hit(a,d,dmg,kb,g,o){o=o||{};if(d.hp<=0)return 0;
   if(d.inv>0){if(d.dd>0&&!d.pdg){d.pdg=1;d.cw=1.1;slow=.45;d.sr=Math.min(240,(d.sr||0)+12);ft(d.x,d.y-190,"¡ESQUIVA!","#fff",30);spark(d.x,d.y-90,"#fff",12)}return 0}
   const s=Math.sign(d.x-a.x)||1,air=d.y<G-2;
-  if(d.blk&&d.f===-s&&!air&&!o.unb){dmg*=.1;d.hp=Math.max(0,d.hp-dmg);d.vx=s*kb*.5;spark(d.x-s*20,d.y-90,"#9bb",6);a.m=Math.min(300,a.m+g*.3);d.m=Math.min(300,d.m+4);shake=Math.max(shake,2);return 2}
+  if(d.blk&&d.par>0&&d.f===-s&&!air&&!o.unb){
+     d.par=0;d.pk=.2;d.vx=0;d.inv=Math.max(d.inv,.15);d.cw=1.1;slow=.45;hz=Math.max(hz,.17);shake=Math.max(shake,7);zp=Math.max(zp,.08);
+     d.m=Math.min(300,d.m+22);d.sr=Math.min(240,(d.sr||0)+14);d.fl=0;
+     ft(d.x,d.y-190,"¡PARRY!","#9fdcff",34);spark(d.x+s*-18,d.y-92,"#ffffff",22);spark(d.x+s*-18,d.y-92,"#9fdcff",14);
+     if(!o.proj&&!o.hy&&a.hp>0&&a.kd<=0&&!(a.a&&a.a.k==="s")){a.a=null;a.stun=Math.max(a.stun,.6);a.vx=-s*260;a.fl=.2;a.cmb=0}
+     try{blip(980,.12,"triangle");blip(1400,.08,"square")}catch(e){}
+     return 2}
+   if(d.blk&&d.f===-s&&!air&&!o.unb){dmg*=.1;d.hp=Math.max(0,d.hp-dmg);d.vx=s*kb*.5;spark(d.x-s*20,d.y-90,"#9bb",6);a.m=Math.min(300,a.m+g*.3);d.m=Math.min(300,d.m+4);shake=Math.max(shake,2);return 2}
   if(a.hp<25&&a.hp>0)dmg*=1.1;{const rk=rkOf(a);if(rk>=0)dmg*=1+.03*(rk+1)}
   if(a.cw>0&&a.a&&a.a.k!=="s"){dmg*=1.5;a.cw=0;a.m=Math.min(300,a.m+25);ft(a.x,a.y-190,"¡CONTRA!","#ff3b3b",30);spark(d.x,d.y-90,"#fff",16)}
   a.cmb++;dmg*=o.hy?Math.max(.6,1-.03*(a.cmb-1)):Math.max(.3,1-.07*(a.cmb-1));
@@ -601,14 +608,14 @@ function upd(f,o,dt,i){f.anim+=dt;
 if(f.pc>0)f.pc-=dt;if(f.lau)f.lt=(f.lt||0)+dt;
   if(f.lau&&f.hp>0&&f.stun>0&&f.y<G-20&&f.lt>.3&&f.m>=50&&(i.dl||i.dr||i.upp)){f.m-=50;f.lau=0;f.spk=0;f.wb=0;f.stun=0;f.jug=0;f.inv=.35;f.vy=-260;f.vx=(i.dr?1:i.dl?-1:0)*320;spark(f.x,f.y-90,"#fff",10);dust(f.x,f.y,6,.6)}
   if(f.stun>0&&f.hp>0)f.stun-=dt;
-  for(const k of["frz","inv","kd","gd","ad","dd","dc","cw","hov"])if(f[k]>0)f[k]-=dt;
+  for(const k of["frz","inv","kd","gd","ad","dd","dc","cw","hov","par","pk"])if(f[k]>0)f[k]-=dt;
   if(f.lau&&f.y<G&&f.hp>0)f.stun=Math.max(f.stun,.1);
   const air=f.y<G,free=f.stun<=0&&!f.a&&f.kd<=0&&f.hp>0,fw=f.f>0?i.r:i.l,bk2=f.f>0?i.l:i.r;
-  f.blk=false;
+  const wasB=f.blk;f.blk=false;
   if(free){
     if(i.dg&&!air&&!(f.dc>0))dgo(f,i);
     f.blk=!!i.down&&!air&&!i.h1&&!i.s1&&!i.l1&&!(f.dd>0);f.f=o.x>f.x?1:-1;
-    if(f.blk)f.vx=0;
+    if(f.blk){f.vx=0;if(!wasB){f.par=(f.pk>0)?0:(f.ctl?.2:.1);f.pk=.6;if(f.par>0)spark(f.x+f.f*22,f.y-95,"#ffffff",3)}}
     else{
       const sp=f.ch.spd*(f.frz>0?.45:1)*(f.hp<25?1.12:1);
       if(f.ad>0){f.vx=f.adDir*760;f.vy=0}else if(f.gd>0)f.vx=f.gdDir*700;else f.vx=(i.r-i.l)*sp;
@@ -681,7 +688,7 @@ function step(dt){
   if(p1.y>=G&&p2.y>=G&&!(p1.a&&p1.a.lock)&&!(p2.a&&p2.a.lock)){const d=p2.x-p1.x;if(Math.abs(d)<46){const s=(46-Math.abs(d))/2*(d>=0?1:-1);p1.x-=s;p2.x+=s}}
   for(const[a,d]of[[p1,p2],[p2,p1]])if(a.cmb&&d.stun<=0&&d.kd<=0&&!d.lau&&d.hp>0){a.cmb=0;CD.t=Math.min(CD.t,.8)}
   {const r=Math.random;for(const q of P){q.x+=q.vx*dt;q.l-=dt;const o=q.o===p1?p2:p1;pt({x:q.x,y:q.y+(r()-.5)*14,vx:-q.vx*.1,vy:(r()-.5)*40,l:.3,t:'c',s:3+r()*4,c:q.o.ch.c2,add:1,d:2});
-    if(o.inv<=0&&o.hp>0&&Math.abs(q.x-o.x)<38&&Math.abs(q.y-(o.y-85))<75){hit(q.o,o,6,200,8,{stun:.3});q.l=0}
+    if(o.inv<=0&&o.hp>0&&Math.abs(q.x-o.x)<38&&Math.abs(q.y-(o.y-85))<75){hit(q.o,o,6,200,8,{stun:.3,proj:1});q.l=0}
     if(q.x<-40||q.x>W+40)q.l=0}
    P=P.filter(q=>q.l>0)}
   CD.t-=dt;CD.p=Math.max(0,CD.p-dt*5);
@@ -968,12 +975,12 @@ let BGF=null;
 const BGFS={};
 function mkBG(k){if(!k){for(const j in ST)mkBG(j);return}const BG=ST[k];BGFS[k]=null;if(!BG.ok)return;const M=F8.modes[F8.m],px=M.pix||2,lw=Math.round(W/px),lh=Math.round(H/px),
   cv=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;return c};
-  const a=cv(Math.round(lw*.42),Math.round(lh*.42)),ga=a.getContext("2d");ga.imageSmoothingQuality="high";ga.drawImage(BG,0,0,a.width,a.height);
-  const b=cv(Math.round(lw*.7),Math.round(lh*.7)),gb=b.getContext("2d");gb.imageSmoothingQuality="high";gb.drawImage(a,0,0,b.width,b.height);
+  const a=cv(Math.round(lw*.8),Math.round(lh*.8)),ga=a.getContext("2d");ga.imageSmoothingQuality="high";ga.drawImage(BG,0,0,a.width,a.height);
+  const b=a;
   const lo=cv(lw,lh),g=lo.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(b,0,0,lw,lh);
   if(!M.pix){BGFS[k]=lo;return}
   try{const im=g.getImageData(0,0,lw,lh),d=im.data,L=Math.max(M.lv,8)-1,q_=255/L;
-   for(let y=0,i=0;y<lh;y++)for(let x=0;x<lw;x++,i+=4){const t=(BAY[((y&3)<<2)|(x&3)]-7.5)/16*.8;
+   for(let y=0,i=0;y<lh;y++)for(let x=0;x<lw;x++,i+=4){const t=(BAY[((y&3)<<2)|(x&3)]-7.5)/16*.4;
     for(let c=0;c<3;c++){const u=d[i+c]/q_+t;let q=Math.round(u);d[i+c]=(q<0?0:q>L?L:q)*q_}}
    g.putImageData(im,0,0);BGFS[k]=lo}catch(e){BGFS[k]=null}}
 let last=performance.now();
@@ -994,8 +1001,8 @@ const XP={
  rise:{s:5,rot:-.03,k:-.05,sx:.94,sy:1.07},
  land:{s:5,rot:.06,k:.04,sx:1.06,sy:.93},
  win:{s:11,rot:-.03,k:0,sx:1,sy:1},
- ready:{s:0,rot:0,k:-.09,sx:1.04,sy:.94},
- tired:{s:0,rot:.1,k:-.12,sx:1.03,sy:.94}
+ ready:{s:0,rot:0,k:0,sx:1,sy:1},
+ tired:{s:0,rot:0,k:0,sx:1,sy:.97}
 };
 const XC={};
 function buildX(id){const S=SH[id];if(!S||!S.ok)return null;if(XC[id])return XC[id];
@@ -1011,8 +1018,7 @@ function xPose(f){
  if(f.dd>0)return"dodge";
  if(f.gd>0||f.ad>0)return"dash";
  if(f.y<G-4)return f.vy<0?"rise":"land";
- if(f.hp<25&&Math.abs(f.vx)<=10)return"tired";
- return null}
+  return null}
 function drawX(f,n){const E=buildX(f.id);if(!E||!E[n])return false;
  const t=f.anim,br=(n==="tired"?Math.sin(t*5)*.018:n==="ready"||n==="win"?Math.sin(t*3)*.012:0),bob=n==="win"?-Math.abs(Math.sin(t*2.4))*5:0;
  X.save();X.translate(0,bob);X.rotate(f.lean);X.scale(1-br,1+br);X.drawImage(E[n],-170,-272);X.restore();
