@@ -360,12 +360,39 @@ img[data-pf="dominus"]{scale:1.2;transform-origin:50% 100%}
 .prog{margin-top:clamp(6px,1.4vh,14px);color:#c9645c;text-shadow:2px 2px 0 #000;font-size:clamp(10px,1.7vh,14px);letter-spacing:.14em}
 .touch .prog{display:block!important}
 @media (max-height:430px){.prog{display:block!important;margin-top:2px;font-size:10px}}
+#champ .brk{display:grid;grid-template-columns:1fr auto 1fr auto;gap:2px 14px;margin:clamp(4px,1.2vh,12px) auto;max-width:92vw;font-size:clamp(9px,1.9vh,15px);letter-spacing:.14em;color:#cfc0c0;text-align:left}
+#champ .brk b{color:#ff6a5a;font-weight:400;text-align:right}
+.rst{all:unset;cursor:pointer;display:block;margin-top:clamp(2px,.8vh,8px);text-align:center;font-family:"IM Fell English SC",Georgia,serif;text-transform:uppercase;letter-spacing:.18em;font-size:clamp(9px,1.8vh,13px);color:#7a4a4a;padding:3px 10px}
+.rst.on,.rst:hover{color:#ff6a5a;text-shadow:0 0 6px #e02424}
+#itm{position:fixed;inset:0;z-index:18;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);cursor:pointer;padding:10px;box-sizing:border-box}
+#itm .itb{width:min(560px,92vw);max-height:94vh;overflow:auto;text-align:center;border:6px solid transparent;border-image:var(--fr) 36 fill/30px stretch;background:rgba(14,7,9,.97) padding-box;padding:clamp(12px,3.4vh,34px) clamp(16px,4vw,40px);font-family:"IM Fell English SC",Georgia,serif;image-rendering:pixelated}
+#itm h3{margin:0;font-weight:400;color:#ff6a5a;letter-spacing:.2em;text-transform:uppercase;font-size:clamp(13px,3.2vh,26px);text-shadow:0 0 8px #b3121c,2px 2px 0 #000}
+.itn{color:#ffd86b;font-size:clamp(15px,3.6vh,28px);margin:clamp(4px,1.2vh,10px) 0;letter-spacing:.1em;text-shadow:2px 2px 0 #000}
+.itl{color:#cfc0c0;font-size:clamp(11px,2.5vh,18px);line-height:1.4;letter-spacing:.05em}
+.its{color:#a05a5a;font-size:clamp(10px,2.1vh,15px);letter-spacing:.18em;text-transform:uppercase;margin-top:clamp(6px,1.4vh,14px)}
+#itm p{margin:clamp(6px,1.6vh,16px) 0 0;color:#7a3a3a;font-size:clamp(10px,2vh,15px);letter-spacing:.24em;text-transform:uppercase;animation:spb 1.2s steps(2) infinite}
+#cdx{position:fixed;inset:0;z-index:19;display:none;flex-direction:column;align-items:center;gap:clamp(4px,1.2vh,12px);padding:clamp(6px,2vh,22px) clamp(8px,2vw,24px);background:rgba(5,3,4,.97);box-sizing:border-box;font-family:"IM Fell English SC",Georgia,serif}
+#cdx #cxback{position:absolute;left:clamp(8px,2vw,24px);top:clamp(6px,2vh,22px);font-size:clamp(10px,2.2vh,16px);padding:clamp(3px,.8vh,8px) clamp(10px,1.6vw,20px);border-width:5px;z-index:2}
+#cdx .cdxh{font-size:clamp(20px,5vh,40px);letter-spacing:.2em;text-transform:uppercase;color:#ff6a5a;text-shadow:0 0 8px #b3121c,2px 2px 0 #000;line-height:1}
+#cdx .cdxb{display:flex;gap:clamp(6px,1.6vw,18px);width:min(980px,100%);flex:1;min-height:0}
+#cdx .cdxl{display:flex;flex-direction:column;gap:clamp(2px,.6vh,6px);width:min(220px,32vw);overflow-y:auto;padding:2px}
+#cdx .cdxl .fbtn{display:block;font-size:clamp(10px,2.3vh,17px);padding:clamp(3px,.8vh,8px) 8px;letter-spacing:.1em;border-width:5px}
+#cdx .cdxp{flex:1;min-width:0;overflow-y:auto;border:6px solid transparent;border-image:var(--fr) 36 fill/24px stretch;background:rgba(14,7,9,.96) padding-box;padding:clamp(6px,1.6vh,18px) clamp(10px,2vw,22px);color:#cfc0c0;font-size:clamp(11px,2.3vh,17px);letter-spacing:.06em;-webkit-overflow-scrolling:touch}
+.cxh{display:flex;align-items:center;gap:clamp(8px,2vw,18px)}
+.cxh img{height:clamp(44px,14vh,110px);width:auto;image-rendering:pixelated}
+.cxn{font-size:clamp(16px,4vh,30px);letter-spacing:.12em;text-transform:uppercase}
+.cxt{color:#a05a5a;font-size:clamp(10px,2.2vh,16px);letter-spacing:.14em}
+.cxg{display:grid;grid-template-columns:auto 1fr;gap:clamp(1px,.5vh,5px) clamp(10px,2vw,22px);margin:clamp(6px,1.4vh,14px) 0}
+.cxg span{color:#a05a5a;text-transform:uppercase;letter-spacing:.12em}.cxg b{font-weight:400;color:#ffd0c8}
+.cxs{color:#ff6a5a;text-transform:uppercase;letter-spacing:.2em;border-top:1px solid #4a1a20;padding-top:clamp(4px,1vh,10px);margin-bottom:4px}
+.cxi{margin:clamp(3px,.8vh,8px) 0}.cxi .itn{margin:0;font-size:clamp(12px,2.8vh,20px)}.cxi.off{opacity:.45}
+@media (max-height:430px){#cdx #cxback{top:3px;left:6px;font-size:9px;padding:1px 8px;border-width:3px;border-image-width:3px}#cdx .cdxb{margin-top:6px}}
 </style></head><body>
 <div id="stage"><canvas id="c" width="960" height="540"></canvas>
 <div id="title"><div class="tlogo"><h2>Liber Violentiae</h2><div class="sub">Duelo en la Academia</div></div>
 <div id="ld"><div id="ldfill"></div><span>Cargando…</span></div>
-<nav id="tmenu" class="mkm"><button id="play" class="mi" data-i="0" disabled><span>Duelo</span></button><button id="arcb" class="mi" data-i="1"><span>Arcadia</span></button><button id="tctl" class="mi" data-i="2"><span>Controles</span></button></nav>
-<div id="prog" class="tfoot prog"></div><div class="tfoot">↑ ↓ elegir &nbsp;·&nbsp; Enter confirmar</div>
+<nav id="tmenu" class="mkm"><button id="play" class="mi" data-i="0" disabled><span>Duelo</span></button><button id="arcb" class="mi" data-i="1"><span>Arcadia</span></button><button id="cdxb" class="mi" data-i="2"><span>Codex</span></button><button id="tctl" class="mi" data-i="3"><span>Controles</span></button></nav>
+<div id="prog" class="tfoot prog"></div><button id="rst" class="rst" type="button">Borrar progreso</button><div class="tfoot">↑ ↓ elegir &nbsp;·&nbsp; Enter confirmar</div>
 <div id="tcontrols"></div></div>
 <div id="dead"><h2>ESTÁS MUERTO</h2><p>Presiona una tecla para volver</p></div>
 
@@ -376,7 +403,7 @@ img[data-pf="dominus"]{scale:1.2;transform-origin:50% 100%}
 <div id="stg"><div class="shdr"><span id="stgh">Elige el escenario</span></div><div id="stgc"></div><div class="sft" id="stgf">← → elegir &nbsp;·&nbsp; Enter confirmar &nbsp;·&nbsp; Esc volver</div><button id="stgb" class="sbk">◀ Volver</button></div>
 <div id="vs"><div class="vsl" id="vsl"></div><div class="vsm">VS</div><div class="vsr" id="vsr"></div><div id="vsarc"></div></div>
 <div id="cont"><h2>¿Continuar?</h2><div id="cnum">9</div><div id="cinfo"></div><div class="cfb"><button id="cony" class="fbtn on">Continuar</button><button id="conn" class="fbtn">Abandonar</button></div></div>
-<div id="champ"><div id="champi"></div><h2>Arcadia completada</h2><div class="cn" id="champn"></div><p>Presiona una tecla para volver</p></div>
+<div id="itm"><div class="itb" id="itb"></div></div><div id="cdx"><button class="fbtn" id="cxback">Volver</button><div class="cdxh">Codex</div><div class="cdxb"><div class="cdxl" id="cdxl"></div><div class="cdxp" id="cdxp"></div></div></div><div id="champ"><div id="champi"></div><h2>Arcadia completada</h2><div class="cn" id="champn"></div><p>Presiona una tecla para volver</p></div>
 
 <div id="help" style="display:none"><b>Esc:</b> pausa (Continuar o Menú principal).<br><b>PC:</b> A izquierda, D derecha, W saltar (doble salto), S agacharse, <b>U</b> ligero, <b>I</b> fuerte, <b>P Ulti</b> (cada nivel cuesta 100 de barra; S+P = nivel máximo), <b>O bloqueo</b> (o mantener S). S+I lanzador, S+U disparo.<br><b>Dash:</b> doble toque A o D (también en el aire). <b>Esquiva:</b> doble toque S; esquivar justo antes de un golpe frena el tiempo y tu siguiente golpe pega más.<br><b>PARRY:</b> tocá O (o S) justo cuando llega el golpe: anula el daño, aturde al rival y habilita el contraataque. Si lo tocás tarde, es un bloqueo normal.<br><b>Golpe con dash:</b> dash y enseguida U o I (en el suelo y en el aire); si conecta, podés volver a hacer dash y seguir el combo.<br><b>Golpe aéreo:</b> saltá y golpeá (W, después U).<br><b>Estilo:</b> variá los golpes para subir de rango (D a SSS): más daño y más barra. <b>Direcciones:</b> hacia el rival + ligero/fuerte = embestida; hacia atrás + ligero = golpe que lanza. Golpe aéreo ligero te mantiene flotando; el aéreo fuerte hace rebotar al rival.<br><b>Celular:</b> cruceta a la izquierda (▲ salta; doble toque ◀ ▶ = dash; doble toque ▼ = esquiva; mantener ▼ = agacharse) y 4 botones a la derecha: Ligero, Fuerte, Ulti y Bloq. <b>Bloq.</b> bloquea y sirve para el <b>parry</b>. Lanzador: mantené ▼ o Bloq. y tocá Fuerte. Disparo: mantené ▼ o Bloq. y tocá Ligero.<br><b>Mando (gamepad):</b> cruceta o stick mueve (doble toque en una dirección = dash; doble toque abajo = esquiva), A salta, X ligero, Y fuerte, RB o RT Ulti, B, LB o LT bloqueo y parry, Start = Enter. Mando 1 es J1 y mando 2 es J2. En los menús: A confirma, B cancela.<br><b>Jugador 2:</b> flechas; teclado numérico 1 ligero, 2 fuerte, 3 Ulti, 0 bloqueo; ↓+2 lanzador; doble toque ← → dash, doble toque ↓ esquiva.<br>Combo base: U, U, I, S+I (lanza), W (salto), U, U, I en el aire. Cancelá cualquier golpe conectado en una ulti. Gana quien lleve dos rondas.</div>
 </div>
@@ -476,20 +503,25 @@ function mkPort(id){const S_=SH[id];if(!S_||!S_.ok)return;
  const tl=document.querySelector('.tile[data-k="'+id+'"]');if(tl){const old=tl.querySelector("img");if(old)old.remove();const im=document.createElement("img");im.src=f8canvas(f2,f8cell()).toDataURL();im.alt=CH[id].n;tl.prepend(im)}
  if(MN.mode==="select"){lastSel="";selRender()}}
 setInterval(()=>{const fi=(performance.now()*.006)|0;document.querySelectorAll("img[data-pf]").forEach(im=>{const a=PORTF[im.dataset.pf];if(!a)return;const n=fi%a.length;if(im.dataset.f!==""+n){im.dataset.f=n;im.src=a[n]}})},50);
-const TI=()=>[$("play"),$("arcb"),$("tctl")];
-function titleRender(){TI().forEach((b,i)=>b.classList.toggle("on",i===MN.ti))}
+const TI=()=>[$("play"),$("arcb"),$("cdxb"),$("tctl"),$("rst")];const TN=()=>hasProg()?5:4;
+let rstT=0;function rstAsk(){const b=$("rst");if(!hasProg())return;if(!rstT){b.textContent="¿Seguro? Tocá otra vez para borrar";blip(200,.1);rstT=setTimeout(rstEnd,4000);return}
+ rstEnd();SAVE={done:0,ch:{},items:{}};saveG();$("prog").textContent=progTxt();MN.ti=0;titleRender();blip(160,.25,"sawtooth")}
+function rstEnd(){clearTimeout(rstT);rstT=0;$("rst").textContent="Borrar progreso"}
+function titleRender(){if(MN.ti>=TN()){MN.ti=0}if(MN.ti!==4)rstEnd();$("rst").style.display=TN()>4?"":"none";TI().forEach((b,i)=>b.classList.toggle("on",i===MN.ti))}
 function showTitle(){hs=0;hsF=null;GH=[];contHide();ARC=null;{const ch=$("champ");if(ch){ch.style.display="none";ch.classList.remove("on","rd")}}onTitle=true;BGA=0;C.style.borderColor="transparent";S="menu";MN.mode="title";MN.t0=performance.now();MN.ctl=0;clearTimeout(MN.vt);$("menu").style.display="none";$("vs").style.display="none";$("title").style.display="flex";$("tcontrols").style.display="none";$("prog").textContent=progTxt();titleRender()}
 function openCtl(){const t=$("tcontrols");t.innerHTML=$("help").innerHTML;t.style.display="block";MN.ctl=1}
 function closeCtl(){$("tcontrols").style.display="none";MN.ctl=0}
 function titleAct(i){
  if(MN.ctl){closeCtl();return}
- if(i===2){openCtl();blip(420,.08);return}
+ if(i===4){rstAsk();return}
+ if(i===3){openCtl();blip(420,.08);return}
+ if(i===2){codexOpen();return}
  if($("play").disabled)return;
  if(TOUCH){const el=document.documentElement;try{(el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el)}catch(_){}try{screen.orientation.lock("landscape").catch(()=>{})}catch(_){}}
  twoP=false;MODE=i===0?"duelo":"arcadia";ARC=null;blip(560,.14);showSelect()}
 TI().forEach((b,i)=>{b.onmouseenter=()=>{if(MN.mode==="title"&&!MN.ctl&&MN.ti!==i){MN.ti=i;titleRender();blip(300,.04)}};b.onclick=()=>{if(MN.mode==="title"){MN.ti=i;titleRender();titleAct(i)}}});
 $("tcontrols").onclick=closeCtl;
-function showSelect(){hs=0;hsF=null;GH=[];onTitle=false;BGA=0;C.style.borderColor="";S="menu";MN.mode="select";clearTimeout(MN.vt);$("title").style.display="none";$("vs").style.display="none";MN.c=[0,Math.min(1,IDS.length-1)];MN.lk=[0,0];MN.cf=0;MN.cb=0;ids=[];$("menu").style.display="flex";$("shdr").textContent=twoP?"Elijan a sus combatientes":"Elige a tu combatiente";selRender()}
+function showSelect(){hs=0;hsF=null;GH=[];onTitle=false;BGA=0;C.style.borderColor="";S="menu";MN.mode="select";clearTimeout(MN.vt);$("title").style.display="none";$("vs").style.display="none";{const f=firstOpen();MN.c=[f,(f+1)%SN()]}MN.lk=[0,0];MN.cf=0;MN.cb=0;ids=[];$("menu").style.display="flex";$("shdr").textContent=twoP?"Elijan a sus combatientes":"Elige a tu combatiente";selRender()}
 $("grid").innerHTML=IDS.map(k=>`<button class="tile" title="${CH[k].n}" data-k="${k}" style="--c:${CH[k].c};--c2:${CH[k].c2}"></button>`).join("");
 const activeP=()=>!MN.lk[0]?0:(twoP&&!MN.lk[1]?1:-1);
 function lockP(p){if(isLocked(IDS[MN.c[p]])){blip(120,.18,"square");return}MN.lk[p]=1;blip(700,.18);if(MN.lk[0]&&(!twoP||MN.lk[1])){MN.cf=1;MN.cb=0;MN.t0=performance.now()}selRender()}
@@ -505,11 +537,11 @@ function panel(i){
  const el=$("pn"+(i+1)),id=i===0?IDS[MN.c[0]]:(twoP?IDS[MN.c[1]]:null),lkd=id&&isLocked(id),c=id&&!lkd?CH[id]:null,lk=MN.lk[i],tag=i===0?"Jugador 1":(twoP?"Jugador 2":"La Academia");
  el.className="side p"+(i+1)+(lk?" lk":"")+(id&&!lkd?"":" unk");el.style.setProperty("--c",c?c.c:"#5a0a10");el.style.setProperty("--c2",c?c.c2:"#a03030");
  
- el.innerHTML=`<div class="tag">${tag}</div><div class="pw">${id&&PORT[id]?`<img data-pf="${id}" src="${PORT[id]}" alt="${c?c.n:""}">`:""}${id?"":"<i>?</i>"}</div><div class="np"><b>${c?c.n:"???"}</b><em>${c?c.t:lkd?"Bloqueado":"Modo "+MODN()}</em><span>${c?c.sp+": "+c.d:lkd?"Termina Arcadia":ARCN()+" combates"}</span></div>`}
+ el.innerHTML=`<div class="tag">${tag}</div><div class="pw">${id&&PORT[id]?`<img data-pf="${id}" src="${PORT[id]}" alt="${c?c.n:""}">`:""}${id?"":"<i>?</i>"}</div><div class="np"><b>${c?c.n:"???"}</b><em>${c?c.t:lkd?"Bloqueado":"Modo "+MODN()}</em><span>${c?c.sp+": "+c.d:lkd?"":ARCN()+" combates"}</span></div>`}
 let lastSel="";
 function selRender(){
  document.querySelectorAll(".tile").forEach((b,i)=>{
-  b.classList.toggle("bl",isLocked(IDS[i]));b.classList.toggle("c1",MN.c[0]===i);b.classList.toggle("c2",twoP&&MN.c[1]===i);
+  b.style.display=hiddenCh(IDS[i])?"none":"";b.classList.toggle("bl",isLocked(IDS[i]));b.classList.toggle("c1",MN.c[0]===i);b.classList.toggle("c2",twoP&&MN.c[1]===i);
   b.classList.toggle("lk",(MN.lk[0]&&MN.c[0]===i)||(twoP&&MN.lk[1]&&MN.c[1]===i))});
  const key=[MN.c[0],MN.lk[0],twoP?MN.c[1]:-1,MN.lk[1],twoP,Object.keys(PORT).length].join();
  if(key!==lastSel){lastSel=key;panel(0);panel(1)}
@@ -543,26 +575,27 @@ function arcOpp(p,mode){if(mode==="arcadia")return ARCO.filter(k=>k!==p&&IDS.inc
  const a=IDS.filter(k=>k!==p&&k!=="dominus");for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
  if(p!=="dominus")a.push("dominus");return a}
 function arcStart(p,mode){mode=mode||MODE;ARC={p,opp:arcOpp(p,mode),mode,base:CURS,i:0,k:0,dm:.92,done:0,cw:0,cont:2};arcLevel()}
-function arcPts(){if(ARC.mode!=="arcadia"||!p1)return;const g=100+50*ARC.i+Math.round(Math.max(0,Math.min(100,p1.hp))),b=LV();SAVE.pts+=g;ARC.gain=(ARC.gain||0)+g;saveG();ARC.note="+"+g+" pts"+(LV()>b?" · ¡Nivel "+LV()+"!":"");}
-function arcNext(){arcPts();ARC.i++;if(ARC.i>=ARC.opp.length){arcWin();return}arcLevel();
+function arcPts(){if(ARC.mode!=="arcadia"||!p1)return;const g=100+50*ARC.i+Math.round(Math.max(0,Math.min(100,p1.hp))),b=LV();(ARC.log=ARC.log||[]).push([CH[ARC.opp[ARC.i]].n,g]);cp().pts+=g;cp().w++;ARC.gain=(ARC.gain||0)+g;saveG();ARC.note="+"+g+" pts"+(LV()>b?" · ¡Nivel "+LV()+"!":"");}
+function arcNext(){arcPts();itemFind(ARC.opp[ARC.i],arcNext2)}
+function arcNext2(){ARC.i++;if(ARC.i>=ARC.opp.length){arcWin();return}arcLevel();
  const ks=Object.keys(ST).filter(k=>k!=="vacio"),j=ks.indexOf(ARC.base||CURS);CURS=ARC.base=ks[(j+1)%ks.length];BGA=0;
  S="menu";MN.t0=performance.now()+500;vsStart()}
-function arcWin(){S="end";ARC.done=1;ARC.first=0;if(ARC.mode==="arcadia"){const b=LV();SAVE.pts+=1000;ARC.gain=(ARC.gain||0)+1000;ARC.first=!SAVE.done;SAVE.done++;saveG();ARC.up=LV()>b}ARC.cw=performance.now();const c=$("champ");
+function arcWin(){S="end";ARC.done=1;ARC.first=0;if(ARC.mode==="arcadia"){const b=LV(),lb=IDS.filter(isLocked);(ARC.log=ARC.log||[]).push(["Arcadia completada",1000]);cp().pts+=1000;cp().clr++;ARC.gain=(ARC.gain||0)+1000;SAVE.done++;ARC.unl=lb.filter(k=>!isLocked(k)).map(k=>CH[k].n);ARC.first=ARC.unl.length>0;saveG();ARC.up=LV()>b}ARC.cw=performance.now();const c=$("champ");
  $("champi").innerHTML=PORT[ARC.p]?'<img data-pf="'+ARC.p+'" src="'+PORT[ARC.p]+'" alt="">':"";
- $("champn").innerHTML=CH[ARC.p].n+" ha vencido a "+ARC.opp.length+" rivales"+(ARC.mode==="arcadia"?"<br>+"+ARC.gain+" pts · Nivel de ataques "+LV()+(ARC.up?" ¡sube!":"")+(ARC.first?"<br>¡Desbloqueaste a Babalon, Dominus y Sophia!":""):"");
+ $("champn").innerHTML=CH[ARC.p].n+" ha vencido a "+ARC.opp.length+" rivales"+(ARC.mode==="arcadia"?'<div class="brk">'+(ARC.log||[]).map(r=>"<span>"+r[0]+"</span><b>+"+r[1]+"</b>").join("")+"</div>+"+ARC.gain+" pts · Nivel de ataques "+LV()+(ARC.up?" ¡sube!":"")+(ARC.first?"<br>¡Desbloqueaste a "+ARC.unl.join(", ").replace(/, ([^,]*)$/," y $1")+"!":""):"");
  c.querySelector("h2").textContent=ARC.mode==="arcadia"?"Arcadia completada":"Duelo completado";c.style.display="flex";c.classList.remove("on","rd");void c.offsetWidth;setTimeout(()=>c.classList.add("on"),60);setTimeout(()=>c.classList.add("rd"),2800);
  blip(520,.3,"triangle");setTimeout(()=>blip(780,.4,"triangle"),220)}
 function champOut(){if(!(ARC&&ARC.done)||performance.now()-ARC.cw<2800)return;showTitle()}
 addEventListener("keydown",champOut);$("champ").addEventListener("pointerdown",champOut);
-function drawArc(){if(!ARC)return;const w=164,h=30,x=W/2-w/2,y=60;X.fillStyle="rgba(5,3,4,.92)";X.fillRect(x+3,y+3,w-6,h-6);frame9(x,y,w,h,9);
- t8("COMBATE "+(ARC.i+1)+"/"+ARC.opp.length,W/2,y+20,HUD.hi,"center",13)}
+function drawArc(){if(!ARC)return;const ar=ARC.mode==="arcadia",w=ar?232:164,h=30,x=W/2-w/2,y=60;X.fillStyle="rgba(5,3,4,.92)";X.fillRect(x+3,y+3,w-6,h-6);frame9(x,y,w,h,9);
+ t8("COMBATE "+(ARC.i+1)+"/"+ARC.opp.length+(ar?" · NIVEL "+LV():""),W/2,y+20,HUD.hi,"center",13)}
 function vsGo(){if(MN.mode!=="vs")return;clearTimeout(MN.vt);MN.mode=null;$("vs").style.display="none";$("menu").style.display="none";p1=mk(ids[0],260,1,C1);p2=mk(ids[1],700,-1,twoP?C2:null);rnd=1;newRound()}
 addEventListener("keydown",e=>{
  const c=e.code,m=MN.mode;if(!m||e.repeat||performance.now()-MN.t0<250)return;
  if(m==="title"){
   if(MN.ctl){if(c==="Escape"||c==="Enter"||c==="Space"||c==="Backspace")closeCtl();return}
-  if(c==="ArrowUp"||c==="KeyW"){MN.ti=(MN.ti+2)%3;titleRender();blip(300,.04)}
-  else if(c==="ArrowDown"||c==="KeyS"){MN.ti=(MN.ti+1)%3;titleRender();blip(300,.04)}
+  if(c==="ArrowUp"||c==="KeyW"){MN.ti=(MN.ti+TN()-1)%TN();titleRender();blip(300,.04)}
+  else if(c==="ArrowDown"||c==="KeyS"){MN.ti=(MN.ti+1)%TN();titleRender();blip(300,.04)}
   else if(c==="Enter"||c==="Space"||c==="KeyU"||c==="Numpad1")titleAct(MN.ti)}
  else if(m==="select"){
   if(MN.cf){if(c==="ArrowLeft"||c==="KeyA"||c==="ArrowRight"||c==="KeyD"){MN.cb^=1;blip(380,.04);selRender()}
@@ -579,6 +612,10 @@ addEventListener("keydown",e=>{
    if(c==="KeyA"||c==="ArrowLeft")mv(0,-1);else if(c==="KeyD"||c==="ArrowRight")mv(0,1);
    else if((c==="KeyU"||c==="Space"||c==="Enter"||c==="Numpad1")&&!MN.lk[0])lockP(0);
    else if(c==="KeyI"||c==="Escape"||c==="Backspace")un(0)}}
+ else if(m==="item")itemClose();
+ else if(m==="codex"){
+  if(c==="ArrowUp"||c==="KeyW")codexMove(-1);else if(c==="ArrowDown"||c==="KeyS")codexMove(1);
+  else if(c==="Escape"||c==="Backspace"||c==="KeyI"||c==="Numpad2"||c==="Enter"||c==="Space"||c==="KeyU"||c==="Numpad1")codexClose()}
  else if(m==="stage"){
    if(c==="KeyA"||c==="ArrowLeft")sgMove(-1);else if(c==="KeyD"||c==="ArrowRight")sgMove(1);
    else if(c==="Enter"||c==="Space"||c==="KeyU"||c==="Numpad1")sgGo();
@@ -588,21 +625,67 @@ $("vs").onclick=()=>{if(MN.mode==="vs")vsGo()};
 /* ===== SELECCION DE ESCENARIO ===== */
 const SGL=[["clase","La Clase"],["bosque","El Bosque"],["carne","Mundos de carne"],["carneav","Mundos de carne avanzados"],["mansion","La mansión putrefacta"],["infierno","El infierno"],["vacio","El vacío primordial"],["rnd","Aleatorio"]];
 /* escenario propio de cada jefe en Arcade */
+
+/* ===== OBJETOS (lore) y CODEX ===== */
+const ITM={cb:null};
+const allClr=()=>{const f=ARC&&ARC.mode==="arcadia"&&ARC.i===ARC.opp.length-1?ARC.p:null;return IDS.filter(k=>cp(k).clr>0||k===f).length};
+const itemLocked=k=>ITEM_ALL.includes(k)&&allClr()<IDS.length&&!(SAVE.items[k]||[]).length;
+function itemFind(id,cb){const L=ITEMS[id];if(!ARC||ARC.mode!=="arcadia"||!L){cb();return}
+ const own=SAVE.items[id]||(SAVE.items[id]=[]);
+ if(ITEM_ALL.includes(id)&&!own.length&&allClr()<IDS.length){$("itb").innerHTML='<h3>No lo suelta</h3><div class="itn">'+CH[id].n+' se aferra a su objeto</div><div class="itl">Lo entregará cuando hayas completado Arcadia con todos los personajes.</div><div class="its">Campañas completadas · '+allClr()+" / "+IDS.length+'</div><p>Presiona una tecla</p>'}
+ else{const nw=!own.includes(0);if(nw){own.push(0);saveG()}
+  $("itb").innerHTML='<h3>Encontraste un objeto</h3><div class="itn">'+L[0][0]+'</div><div class="its">'+(nw?"¡Nuevo en el Codex!":"Ya lo tenías")+" · "+CH[id].n+'</div><p>Presiona una tecla</p>'}
+ S="menu";MN.mode="item";MN.t0=performance.now();ITM.cb=cb;$("itm").style.display="flex";blip(660,.2,"triangle");setTimeout(()=>blip(990,.25,"triangle"),140)}
+function itemClose(){if(MN.mode!=="item"||performance.now()-MN.t0<500)return;$("itm").style.display="none";MN.mode=null;const cb=ITM.cb;ITM.cb=null;blip(300,.05);if(cb)cb()}
+$("itm").addEventListener("pointerdown",itemClose);
+let CDX=0;
+function codexOpen(){MN.mode="codex";MN.t0=performance.now();CDX=firstOpen();$("cdx").style.display="flex";codexRender();blip(420,.08)}
+function codexClose(){if(MN.mode!=="codex")return;$("cdx").style.display="none";blip(240,.1);showTitle()}
+function codexMove(d){CDX=(CDX+d+SN())%SN();blip(380,.04);codexRender()}
+function codexRender(){
+ $("cdxl").innerHTML=IDS.slice(0,SN()).map((k,i)=>'<button class="fbtn'+(i===CDX?" on":"")+'" data-i="'+i+'">'+(isLocked(k)?"???":CH[k].n)+"</button>").join("");
+ $("cdxl").querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{CDX=+b.dataset.i;blip(380,.04);codexRender()});
+ $("cxback").onclick=codexClose;
+ const k=IDS[CDX],c=CH[k],P=$("cdxp");
+ if(isLocked(k)){P.innerHTML='<div class="cxn">???</div><div class="cxt">Personaje bloqueado</div>';return}
+ const s=cp(k),L=LV(k),nx=nextLv(k),its=ITEMS[k]||[],own=SAVE.items[k]||[];
+ const row=(a,b)=>"<span>"+a+"</span><b>"+b+"</b>";
+ P.innerHTML='<div class="cxh">'+(PORT[k]?'<img data-pf="'+k+'" src="'+PORT[k]+'" alt="">':"")+'<div><div class="cxn" style="color:'+c.c2+'">'+c.n+'</div><div class="cxt">'+c.t+'</div></div></div>'
+  +'<div class="cxg">'+row("Nivel de ataques",L+(L>=10?" (MAX)":" / 10"))+row("Puntos",s.pts+(nx?" / "+nx:""))+row("Bonus de daño","+"+Math.round((LVM(k)-1)*100)+"%")+row("Combates ganados",s.w)+row("Arcadias completadas",s.clr)+row("Velocidad",c.spd)+row("Especial",c.sp)+row("Efecto",c.d)+"</div>"
+  +'<div class="cxs">Objetos · '+own.length+" / "+its.length+"</div>"
+  +its.map((o,i)=>own.includes(i)?'<div class="cxi"><div class="itn">'+o[0]+'</div><div class="itl">'+o[1]+"</div></div>":'<div class="cxi off"><div class="itn">???</div><div class="itl">'+(ITEM_ALL.includes(k)?"Completa Arcadia con todos los personajes.":"Derrótalo en Arcadia para encontrarlo.")+"</div></div>").join("");
+ P.scrollTop=0}
 /* ===== MODOS: Duelo (aleatorio, Dominus al final) y Arcadia (orden y mundo fijos) ===== */
 let MODE="duelo";
 const LOCKED_IDS=["babalon","dominus","sophia"];
-let SAVE={pts:0,done:0};try{const v=JSON.parse(localStorage.getItem("lv_save")||"null");if(v&&typeof v.pts==="number")SAVE={pts:v.pts|0,done:v.done|0}}catch(e){}
+const ITEMS={
+morgana:[["Agenda de Noctómano","Anotador de cuero negro en donde se dictan las reglas de los adictos a la noche, pupilos de la Bruja de Invierno."]],
+consorte:[["Talismán Putrefacto","Regalo de bodas que le hizo la reina araña a su consorte, aquella noche de luna llena que el templario traicionó a la Primera Orden por deseo."]],
+irae:[["Flor de jazmín","Un detalle de amor de parte de la maestra de los Noctómanos a la Espada Ámbar, hija del Depravado, luego de su encuentro de amor."]],
+naamah:[["Gorepedia","Grimorio que contiene los hechizos de la bruja escarlata, fundamento de la magia de la sangre."]],
+babalon:[["Muñón de carne","Pedazo de la consorte del Depravado. Sigue vivo y se está retorciendo."]],
+dominus:[["Libro de la insoportable oscuridad","En el códice absoluto se encuentran los secretos del Pleroma. Escrito por Diana Cellisca durante su embarazo."]],
+sophia:[["Partitura de la canción de Sophia","En la partitura absoluta se encuentra la reinterpretación de la canción de Hagia, fundamento del mundo material."]]};
+const ITEM_ALL=["dominus","sophia"];
+const ITEM_N=Object.values(ITEMS).reduce((a,l)=>a+l.length,0);
+let SAVE={done:0,ch:{},items:{}};try{const v=JSON.parse(localStorage.getItem("lv_save")||"null");if(v&&typeof v==="object"){SAVE.done=v.done|0;if(v.ch&&typeof v.ch==="object")for(const k in v.ch){const o=v.ch[k]||{};SAVE.ch[k]={pts:o.pts|0,w:o.w|0,clr:o.clr|0}}if(v.items&&typeof v.items==="object")for(const k in v.items)if(Array.isArray(v.items[k]))SAVE.items[k]=v.items[k].filter(n=>n===0)}}catch(e){}
+const hasProg=()=>SAVE.done||Object.values(SAVE.ch).some(o=>o.pts||o.w)||Object.keys(SAVE.items).length>0;
+const cp=k=>{k=k||(ARC&&ARC.p);if(!k)return{pts:0,w:0,clr:0};return SAVE.ch[k]||(SAVE.ch[k]={pts:0,w:0,clr:0})};
 const saveG=()=>{try{localStorage.setItem("lv_save",JSON.stringify(SAVE))}catch(e){}};
 const lvOf=pt=>{let L=1;while(L<10&&pt>=400*L*(L+1)/2)L++;return L};
-const LV=()=>lvOf(SAVE.pts),LVM=()=>1+.08*(LV()-1);
-const isLocked=k=>!SAVE.done&&LOCKED_IDS.includes(k);
-const nextLv=()=>{const L=LV();return L>=10?null:400*L*(L+1)/2};
-function progTxt(){const n=nextLv();return "Nivel de ataques "+LV()+(n?" · "+SAVE.pts+" / "+n+" pts":" · MAX")+(SAVE.done?"":" · Termina Arcadia para desbloquear personajes")}
+const LV=k=>lvOf(cp(k).pts),LVM=k=>1+.08*(LV(k)-1);
+const UNL={naamah:0,consorte:1,morgana:1,irae:2,babalon:2,dominus:2};
+const sophiaOpen=()=>IDS.every(k=>k==="sophia"||cp(k).clr>0);
+const isLocked=k=>k==="sophia"?!sophiaOpen():SAVE.done<(UNL[k]||0);
+const hiddenCh=k=>k==="sophia"&&!sophiaOpen();
+const firstOpen=()=>Math.max(0,IDS.findIndex(k=>!isLocked(k)));
+const nextLv=k=>{const L=LV(k);return L>=10?null:400*L*(L+1)/2};
+function progTxt(){const n=IDS.reduce((a,k)=>a+(SAVE.items[k]||[]).length,0);return "Codex · "+n+" / "+ITEM_N+" objetos"}
 const ARCO=["morgana","consorte","irae","naamah","babalon","dominus","sophia"];
 const WORLD={morgana:"clase",consorte:"mansion",irae:"bosque",naamah:"carne",babalon:"carneav",dominus:"infierno",sophia:"vacio"};
 const MODN=()=>MODE==="arcadia"?"Arcadia":"Duelo";
 const ARCN=()=>MODE==="arcadia"?ARCO.length-1:IDS.length-1;
-const SN=()=>IDS.length;let SG=0;
+const SN=()=>IDS.length-(hiddenCh("sophia")?1:0);let SG=0;
 function sgRender(){document.querySelectorAll("#stgc .sc").forEach((e,i)=>e.classList.toggle("on",i===SG));const k=SGL[SG][0];if(k!=="rnd"&&CURS!==k){CURS=k;BGA=.3}}
 function sgMove(d){SG=(SG+d+SGL.length)%SGL.length;blip(380,.04);sgRender()}
 function showStage(){MN.mode="stage";MN.t0=performance.now();$("menu").style.display="none";$("vs").style.display="none";
@@ -1264,7 +1347,7 @@ function render(){hires();X.save();kx*=.82;X.translate(kx,0);if(shake>0)X.transl
     X.restore();return}
   drawPT(0);
   if(onTitle)drawPT(1);
-  if(p1&&!onTitle&&(!MN.mode||MN.mode==="cont")){drawGH();person(p1);person(p2);drawHY(p1);drawHY(p2);drawPsy(p1);drawPsy(p2);drawSlash(p1);drawSlash(p2);
+  if(p1&&!onTitle&&(!MN.mode||MN.mode==="cont"||MN.mode==="item")){drawGH();person(p1);person(p2);drawHY(p1);drawHY(p2);drawPsy(p1);drawPsy(p2);drawSlash(p1);drawSlash(p2);
    for(const p of P)drawProj(p);
    X.globalAlpha=1;drawPT(1);drawFX();drawFT();if(ZW)X.restore();fx8s();
    bar(30,380,p1,1);bar(W-410,380,p2,-1);drawTimer();drawArc();
